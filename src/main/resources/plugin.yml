@@ -1,0 +1,66 @@
+name: SimpleUtils
+version: 1.0.0
+main: com.simpleutils.SimpleUtilsPlugin
+api-version: "26.3"
+description: Lightweight utility commands for Paper (warps, flight, and item spawning).
+
+commands:
+  setwarp:
+    description: Create or update a warp at your current location.
+    usage: /setwarp <name>
+    permission: simpleutils.setwarp
+  warp:
+    description: Teleport to a warp.
+    usage: /warp <name>
+    permission: simpleutils.warp
+  listwarps:
+    description: List all warps, optionally sorted by creator username.
+    usage: /listwarps [username]
+    permission: simpleutils.listwarps
+  delwarp:
+    description: Delete an existing warp.
+    usage: /delwarp <name>
+    permission: simpleutils.delwarp
+  fly:
+    description: Toggle survival-mode flight for yourself or another player.
+    usage: /fly [player]
+    permission: simpleutils.fly
+  i:
+    description: Give yourself an item and quantity.
+    usage: /i <item> [qty]
+    aliases: [item]
+    permission: simpleutils.item
+
+permissions:
+  simpleutils.warp:
+    description: Allows teleporting to warps.
+    default: true
+  simpleutils.listwarps:
+    description: Allows listing warps.
+    default: true
+  simpleutils.setwarp:
+    description: Allows creating and updating warps.
+    default: op
+  simpleutils.delwarp:
+    description: Allows deleting warps.
+    default: op
+  simpleutils.fly:
+    description: Allows toggling your own flight.
+    default: op
+  simpleutils.fly.others:
+    description: Allows toggling flight for other players.
+    default: op
+  simpleutils.item:
+    description: Allows spawning items with /i.
+    default: op
+  simpleutils.*:
+    description: Grants access to all SimpleUtils commands.
+    default: op
+    children:
+      simpleutils.warp: true
+      simpleutils.listwarps: true
+      simpleutils.setwarp: true
+      simpleutils.delwarp: true
+      simpleutils.fly: true
+      simpleutils.fly.others: true
+      simpleutils.item: true
